@@ -1,0 +1,94 @@
+#!/bin/bash
+
+if [ "$EUID" -eq 0 ]; then
+    echo "ERROR: This script must NOT be run as root or with sudo directly."
+    echo "The AUR helper (yay) cannot be executed by the root user."
+    echo "Please run it as a regular user."
+    exit 1
+fi
+
+if command -v arch-audit &> /dev/null; then
+    echo ":: Checking for known vulnerabilities before updating..."
+    arch-audit
+    echo "------------------------------------"
+else
+    echo "Warning: 'arch-audit' not installed. Skipping vulnerability check."
+fi
+
+echo ":: Creating daily system snapshot..."
+sudo timeshift --create --tags D
+
+if [ $? -eq 0 ]; then
+    echo "Snapshot created successfully!"
+
+    if [ -f /boot/grub/grub.cfg ]; then
+        echo ":: Updating GRUB menu with the new snapshot..."
+        sudo grub-mkconfig -o /boot/grub/grub.cfg
+    fi
+else
+    echo "Error creating snapshot. Aborting update for safety."
+    exit 1
+fi
+
+echo ":: Optimizing Arch Linux mirrors..."
+sudo reflector --country Brazil --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+
+echo ":: Updating system components..."
+sudo pacman -Syu
+flatpak update
+yay -Sua --devel
+
+if [ -f /boot/grub/grub.cfg ]; then
+    echo ":: Re-generating GRUB config to sync post-update kernel changes..."
+    sudo grub-mkconfig -o /boot/grub/grub.cfg
+fi
+
+echo ":: Starting System Maintenance & Cleanup"
+if command -v paccache &> /dev/null; then
+    echo "Cleaning pacman cache..."
+    pacman_cache_space_before="$(sudo du -sh /var/cache/pacman/pkg/ | cut -f1)"
+    sudo paccache -r
+    echo "Space freed in pacman cache (Before: $pacman_cache_space_before)"
+else
+    echo "Warning: 'paccache' command not found. Skipping cache cleanup."
+fi
+
+echo "Searching for orphan packages..."
+orphans=$(yay -Qdtq)
+if [ -n "$orphans" ]; then
+    echo "Removing found orphan packages..."
+    echo "$orphans" | yay -Rns -
+else
+    echo "No orphan packages to remove."
+fi
+
+echo "Cleaning user cache files (~/.cache)..."
+home_cache_before="$(du -sh ~/.cache 2>/dev/null | cut -f1)"
+rm -rf ~/.cache/* 2>/dev/null
+echo "Space saved in ~/.cache (Before: $home_cache_before)"
+
+echo "Vacuuming system logs older than 7 days..."
+sudo journalctl --vacuum-time=7d
+
+echo ":: Updating locate database..."
+if command -v updatedb &> /dev/null; then
+    sudo updatedb
+    echo "Locate database updated successfully!"
+else
+    echo "Warning: 'updatedb' command not found. Skipping locate database update."
+fi
+
+if command -v arch-audit &> /dev/null; then
+    echo ":: Re-checking system security status..."
+    audit_output=$(arch-audit)
+
+    if [ -z "$audit_output" ]; then
+        echo "Perfect! No known vulnerabilities remaining."
+    else
+        echo "Attention: The following vulnerabilities still require patches from Arch mirrors:"
+        echo "$audit_output"
+    fi
+fi
+
+echo "Process completed!"
+exit 0
