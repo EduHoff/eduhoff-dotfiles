@@ -1,0 +1,9 @@
+[terminal]
+# The VT to run the greeter on. Can be "next", "current" or a number
+# designating the VT.
+vt = 1
+
+[default_session]
+# The default session, also known as the greeter.
+command = "/usr/bin/tuigreet --time --time-format '%a, %d %b %Y %H:%M:%S' --remember --remember-session --sessions /usr/share/wayland-sessions:/usr/share/xsessions"
+user = "greeter"

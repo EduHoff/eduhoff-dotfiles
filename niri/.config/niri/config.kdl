@@ -127,16 +127,10 @@ binds {
     Mod+R { spawn-sh "pkill wofi || wofi --show drun"; }
     Mod+B { spawn "swaylock" "-c" "000000"; }
     Mod+C { close-window; }
-    Mod+M { quit; }
-
-
-
     Mod+O { toggle-overview; }
-    Mod+X { spawn-sh "~/.config/niri/toggle-dual-monitor-lock.sh"; }
-
+    Mod+M { quit; }
     Mod+Print { spawn-sh "grim -g \"$(slurp)\" - | satty --filename -"; }
     Print     { screenshot; }
-
     Mod+V { toggle-window-floating; }
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
