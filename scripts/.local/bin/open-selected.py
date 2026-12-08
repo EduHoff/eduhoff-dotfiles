@@ -8,6 +8,7 @@ import time
 import urllib.parse
 
 SENTINEL = "__open_selected_sentinel__"
+TERMINAL = "kitty"
 
 
 def is_wayland() -> bool:
@@ -119,7 +120,9 @@ def normalize_path(raw: str) -> str:
 def launch_target(target: str, file_path: str) -> None:
     if target == "nvim":
         cmd = (
-            ["kitty", "-e", "nvim", file_path] if file_path else ["kitty", "-e", "nvim"]
+            [TERMINAL, "-e", "nvim", file_path]
+            if file_path
+            else [TERMINAL, "-e", "nvim"]
         )
     elif target == "emacs":
         cmd = ["emacs", file_path] if file_path else ["emacs"]
