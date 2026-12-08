@@ -126,6 +126,8 @@ binds {
     Mod+D { spawn "kwrite"; }
     Mod+R { spawn-sh "pkill wofi || wofi --show drun"; }
     Mod+B { spawn "swaylock" "-c" "000000"; }
+    Mod+X { spawn "~/.local/bin/open-selected.py" "nvim"; }
+    Mod+Z { spawn "~/.local/bin/open-selected.py" "emacs"; }
     Mod+C { close-window; }
     Mod+O { toggle-overview; }
     Mod+M { quit; }
