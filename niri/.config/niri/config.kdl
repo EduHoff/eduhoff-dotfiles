@@ -58,8 +58,6 @@ environment {
 
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "PATH" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=X-Cinnamon" "DESKTOP_SESSION=cinnamon" "DISPLAY" "XAUTHORITY"
 
-spawn-at-startup "/usr/lib/hyprpolkitagent/hyprpolkitagent"
-
 spawn-at-startup "xhost" "+si:localuser:root"
 spawn-at-startup "systemctl" "--user" "restart" "opentabletdriver.service"
 

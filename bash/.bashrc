@@ -2,7 +2,6 @@
 # ~/.bashrc
 #
 
-# If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
 alias ls='ls --color=auto'
@@ -19,19 +18,35 @@ custom_copy() {
 }
 alias copy=custom_copy
 
-
-
-export PATH="$HOME/.local/bin:$PATH"
-. "$HOME/.cargo/env"
-export PATH="/opt/osxcross/target/bin:$PATH"
-
-export PATH="$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"
-
 export CC_x86_64_apple_darwin=o64-clang
 export CC_aarch64_apple_darwin=oa64-clang
 export CXX_x86_64_apple_darwin=o64-clang++
 export CXX_aarch64_apple_darwin=oa64-clang++
 
 export ANDROID_HOME="$HOME/Android/Sdk"
-export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$(ls -1 "$ANDROID_HOME/ndk" | sort -V | tail -n 1)"
-export PATH="$PATH:$ANDROID_HOME/platform-tools"
+if [ -d "$ANDROID_HOME/ndk" ]; then
+    latest_ndk="$(ls -1 "$ANDROID_HOME/ndk" 2>/dev/null | sort -V | tail -n 1)"
+    [ -n "$latest_ndk" ] && export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$latest_ndk"
+fi
+
+prepend_paths=(
+    "$HOME/.local/bin"
+)
+
+append_paths=(
+    "$HOME/.cargo/bin"
+    "/opt/osxcross/target/bin"
+    "$HOME/.cabal/bin"
+    "$HOME/.ghcup/bin"
+    "$ANDROID_HOME/platform-tools"
+)
+
+for dir in "${prepend_paths[@]}"; do
+    [ -d "$dir" ] && [[ ":$PATH:" != *":$dir:"* ]] && PATH="$dir:$PATH"
+done
+
+for dir in "${append_paths[@]}"; do
+    [ -d "$dir" ] && [[ ":$PATH:" != *":$dir:"* ]] && PATH="$PATH:$dir"
+done
+export PATH
+unset prepend_paths append_paths dir latest_ndk
