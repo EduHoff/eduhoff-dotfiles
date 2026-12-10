@@ -119,7 +119,7 @@ window-rule {
 // ============================================================================
 binds {
     Mod+Q { spawn "kitty"; }
-    Mod+E { spawn "nemo"; }
+    Mod+E { spawn "thunar"; }
     Mod+W { spawn "firefox"; }
     Mod+D { spawn "kwrite"; }
     Mod+R { spawn-sh "pkill wofi || wofi --show drun"; }
