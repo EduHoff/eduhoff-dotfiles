@@ -22,6 +22,8 @@ audio/vnd.wave=org.videolan.VLC.desktop;
 text/x-maven+xml=org.kde.kwrite.desktop;
 text/x-java=org.kde.kwrite.desktop;
 application/sql=org.kde.kwrite.desktop;
+application/vnd.kde.kxmlguirc=org.kde.kwrite.desktop;
+application/xml=emacsclient.desktop;
 
 [Default Applications]
 text/html=firefox.desktop
