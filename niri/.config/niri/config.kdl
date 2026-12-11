@@ -129,8 +129,13 @@ binds {
     Mod+C { close-window; }
     Mod+O { toggle-overview; }
     Mod+M { quit; }
+
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
     Mod+Print { spawn-sh "grim -g \"$(slurp)\" - | satty --filename -"; }
-    Print     { screenshot; }
+    Mod+Shift+Print { spawn "~/.local/bin/scan-qr.sh"; }
+
     Mod+V { toggle-window-floating; }
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
