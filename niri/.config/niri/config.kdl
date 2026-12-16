@@ -122,7 +122,7 @@ binds {
     Mod+E { spawn "thunar"; }
     Mod+W { spawn "firefox"; }
     Mod+D { spawn "kwrite"; }
-    Mod+R { spawn-sh "pkill wofi || wofi --show drun"; }
+    Mod+R { spawn-sh "pkill -x fuzzel || fuzzel"; }
     Mod+B { spawn "swaylock" "-c" "000000"; }
     Mod+X { spawn "~/.local/bin/open-selected.py" "nvim"; }
     Mod+Z { spawn "~/.local/bin/open-selected.py" "emacs"; }

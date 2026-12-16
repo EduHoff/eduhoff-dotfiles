@@ -4,7 +4,7 @@ image/png=firefox.desktop;imv.desktop;org.gnome.Loupe.desktop;
 image/jpeg=gimp.desktop;satty.desktop;imv.desktop;org.gnome.Loupe.desktop;
 text/x-csrc=org.kde.kwrite.desktop;
 text/x-lua=org.kde.kwrite.desktop;
-application/x-zerosize=org.kde.kwrite.desktop;
+application/x-zerosize=org.kde.kwrite.desktop;emacs.desktop;
 text/plain=org.kde.kwrite.desktop;code.desktop;
 application/vnd.ms-publisher=org.kde.kwrite.desktop;
 application/x-shellscript=org.kde.kwrite.desktop;
@@ -24,6 +24,8 @@ text/x-java=org.kde.kwrite.desktop;
 application/sql=org.kde.kwrite.desktop;
 application/vnd.kde.kxmlguirc=org.kde.kwrite.desktop;
 application/xml=emacsclient.desktop;
+text/org=emacs.desktop;
+text/x-tex=org.kde.kwrite.desktop;
 
 [Default Applications]
 text/html=firefox.desktop
@@ -31,7 +33,7 @@ x-scheme-handler/http=firefox.desktop
 x-scheme-handler/https=firefox.desktop
 x-scheme-handler/about=firefox.desktop
 x-scheme-handler/unknown=firefox.desktop
-application/x-zerosize=org.kde.kwrite.desktop
+application/x-zerosize=emacs.desktop
 x-scheme-handler/discord-1216669957799018608=discord-1216669957799018608.desktop
 x-scheme-handler/discord-719647875465871400=discord-719647875465871400.desktop
 x-scheme-handler/postman=Postman.desktop
