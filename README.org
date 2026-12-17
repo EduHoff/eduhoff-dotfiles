@@ -1,0 +1,6 @@
+# -*- ispell-local-dictionary: "en_US"; -*-
+#+TITLE: eduhoff-dotfiles
+#+DESCRIPTION: My personal dotfiles configurations.
+#+LANGUAGE: en
+#+OPTIONS: toc:t num:nil ^:nil
+
