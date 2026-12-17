@@ -18,6 +18,7 @@ custom_copy() {
 }
 alias copy=custom_copy
 
+export SUDO_EDITOR="nvim"
 export CC_x86_64_apple_darwin=o64-clang
 export CC_aarch64_apple_darwin=oa64-clang
 export CXX_x86_64_apple_darwin=o64-clang++
