@@ -7,6 +7,8 @@
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias vim='nvim'
+alias vi='nvim'
+alias se='sudoedit'
 PS1='[\u@\h \W]\$ '
 
 custom_copy() {
