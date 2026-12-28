@@ -1,6 +1,6 @@
 [Added Associations]
 text/markdown=org.kde.kwrite.desktop;org.gnome.gitlab.somas.Apostrophe.desktop;
-image/png=firefox.desktop;imv.desktop;org.gnome.Loupe.desktop;
+image/png=gimp.desktop;firefox.desktop;imv.desktop;org.gnome.Loupe.desktop;
 image/jpeg=gimp.desktop;satty.desktop;imv.desktop;org.gnome.Loupe.desktop;
 text/x-csrc=org.kde.kwrite.desktop;
 text/x-lua=org.kde.kwrite.desktop;
@@ -26,6 +26,7 @@ application/vnd.kde.kxmlguirc=org.kde.kwrite.desktop;
 application/xml=emacsclient.desktop;
 text/org=emacs.desktop;
 text/x-tex=org.kde.kwrite.desktop;
+application/msword=libreoffice-draw.desktop;
 
 [Default Applications]
 text/html=firefox.desktop

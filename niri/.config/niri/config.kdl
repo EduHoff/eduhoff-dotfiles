@@ -50,20 +50,12 @@ output "HDMI-A-1" {
 // ============================================================================
 // AUTOSTART & ENVIRONMENT SERVICES
 // ============================================================================
-spawn-at-startup "xwayland-satellite"
-
-environment {
-    DISPLAY ":0"
-}
-
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "PATH" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=X-Cinnamon" "DESKTOP_SESSION=cinnamon" "DISPLAY" "XAUTHORITY"
 
 spawn-at-startup "xhost" "+si:localuser:root"
 spawn-at-startup "systemctl" "--user" "restart" "opentabletdriver.service"
 
 spawn-at-startup "noctalia"
-
-spawn-at-startup "wlsunset" "-l" "-23.3" "-L" "-51.1" "-t" "3500"
 
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 
@@ -124,10 +116,14 @@ binds {
     Mod+D { spawn "kwrite"; }
     Mod+R { spawn-sh "pkill -x fuzzel || fuzzel"; }
     Mod+B { spawn "swaylock" "-c" "000000"; }
-    Mod+C { spawn "~/.local/bin/open-selected.py" "nvim"; }
-    Mod+X { spawn "~/.local/bin/open-selected.py" "emacs"; }
-    Mod+Shift+C { close-window; }
+    Mod+N { spawn-sh "pkill -x wlsunset || wlsunset -t 3500 -T 3501"; }
+    Mod+X { spawn "~/.local/bin/open-selected.py" "nvim"; }
+    Mod+Z { spawn "~/.local/bin/open-selected.py" "emacs"; }
     Mod+O { toggle-overview; }
+
+    Mod+Shift+C { close-window; }
+    Mod+Ctrl+Shift+C { spawn-sh "pid=$(niri msg -j focused-window | jq -r '.pid // empty'); [ -n \"$pid\" ] && kill -9 \"$pid\""; }
+    Mod+C { spawn-sh "pkill -x fuzzel || (ps -u $USER -o pid=,comm= | fuzzel --dmenu -p 'Kill: ' | awk '{print $1}' | xargs -r kill -9)"; }
     Mod+M { quit; }
 
     Print { screenshot; }
@@ -214,8 +210,11 @@ binds {
     XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "-e4" "-n2" "set" "5%+"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-e4" "-n2" "set" "5%-"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "for d in $(ddcutil detect --brief | awk '/^Display / {print $2}'); do ddcutil --display \"$d\" --noverify setvcp 10 + 10 & done"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "for d in $(ddcutil detect --brief | awk '/^Display / {print $2}'); do ddcutil --display \"$d\" --noverify setvcp 10 - 10 & done"; }
+    Mod+Alt+Equal allow-when-locked=true { spawn-sh "for d in $(ddcutil detect --brief | awk '/^Display / {print $2}'); do ddcutil --display \"$d\" --noverify setvcp 10 + 10 & done"; }
+    Mod+Alt+Minus allow-when-locked=true { spawn-sh "for d in $(ddcutil detect --brief | awk '/^Display / {print $2}'); do ddcutil --display \"$d\" --noverify setvcp 10 - 10 & done"; }
+    Mod+Alt+0     allow-when-locked=true { spawn-sh "for d in $(ddcutil detect --brief | awk '/^Display / {print $2}'); do ddcutil --display \"$d\" --noverify setvcp 10 100 & done"; }
 
     XF86AudioNext  allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
